@@ -76,6 +76,7 @@ export const ChevronRight = React.lazy(
 );
 export const ChevronTop = React.lazy(() => import("./library/chevron-top.jsx"));
 export const CheckBox = React.lazy(() => import("./library/check-box.jsx"));
+export const Chatbot = React.lazy(() => import("./library/chatbot.jsx"));
 export const ClickUp = React.lazy(() => import("./library/click-up.jsx"));
 export const Claude = React.lazy(() => import("./library/claude.jsx"));
 export const ClaudeCode = React.lazy(() => import("./library/claude-code.jsx"));
@@ -95,6 +96,7 @@ export const CPU = React.lazy(() => import("./library/cp-u.jsx"));
 export const Cursor = React.lazy(() => import("./library/cursor.jsx"));
 export const DataGrip = React.lazy(() => import("./library/data-grip.jsx"));
 export const Date = React.lazy(() => import("./library/date.jsx"));
+export const DeepSeek = React.lazy(() => import("./library/deepseek.jsx"));
 export const Deezer = React.lazy(() => import("./library/deezer.jsx"));
 export const Desktop = React.lazy(() => import("./library/desktop.jsx"));
 export const DEVONthink3 = React.lazy(
@@ -157,6 +159,9 @@ export const KeyboardMaestro = React.lazy(
 export const Keynote = React.lazy(() => import("./library/keynote.jsx"));
 export const LeagueOfLegends = React.lazy(
   () => import("./library/league-of-legends.jsx"),
+);
+export const LibreOffice = React.lazy(
+  () => import("./library/libre-office.jsx"),
 );
 export const LibreWolf = React.lazy(() => import("./library/libre-wolf.jsx"));
 export const Linear = React.lazy(() => import("./library/linear.jsx"));
@@ -236,6 +241,7 @@ export const Pomodoro = React.lazy(() => import("./library/pomodoro.jsx"));
 export const Postman = React.lazy(() => import("./library/postman.jsx"));
 export const ProtonMail = React.lazy(() => import("./library/proton-mail.jsx"));
 export const PyCharm = React.lazy(() => import("./library/py-charm.jsx"));
+export const QGIS = React.lazy(() => import("./library/qgis.jsx"));
 export const Quip = React.lazy(() => import("./library/quip.jsx"));
 export const QuteBrowser = React.lazy(
   () => import("./library/qute-browser.jsx"),
@@ -243,6 +249,7 @@ export const QuteBrowser = React.lazy(
 export const Radar = React.lazy(() => import("./library/radar.jsx"));
 export const Rain = React.lazy(() => import("./library/rain.jsx"));
 export const Ram = React.lazy(() => import("./library/ram.jsx"));
+export const Reader = React.lazy(() => import("./library/reader.jsx"));
 export const Redis = React.lazy(() => import("./library/redis.jsx"));
 export const Reeder5 = React.lazy(() => import("./library/reeder5.jsx"));
 export const Reminders = React.lazy(() => import("./library/reminders.jsx"));
@@ -257,6 +264,7 @@ export const Rider = React.lazy(() => import("./library/rider.jsx"));
 export const RocketChat = React.lazy(() => import("./library/rocket-chat.jsx"));
 export const Roon = React.lazy(() => import("./library/roon.jsx"));
 export const RoyalTSX = React.lazy(() => import("./library/royal-tsx.jsx"));
+export const RStudio = React.lazy(() => import("./library/rstudio.jsx"));
 export const RubyMine = React.lazy(() => import("./library/ruby-mine.jsx"));
 export const RustRover = React.lazy(() => import("./library/rust-rover.jsx"));
 export const Safari = React.lazy(() => import("./library/safari.jsx"));
@@ -323,7 +331,7 @@ export const VPNOff = React.lazy(() => import("./library/vp-n-off.jsx"));
 export const VSCodium = React.lazy(() => import("./library/vs-codium.jsx"));
 export const Warp = React.lazy(() => import("./library/warp.jsx"));
 export const WebStorm = React.lazy(() => import("./library/web-storm.jsx"));
-export const Wechat = React.lazy(() => import("./library/wechat.jsx"));
+export const WeChat = React.lazy(() => import("./library/wechat.jsx"));
 export const WhatsApp = React.lazy(() => import("./library/whats-app.jsx"));
 export const Widget = React.lazy(() => import("./library/widget.jsx"));
 export const Wifi = React.lazy(() => import("./library/wifi.jsx"));
