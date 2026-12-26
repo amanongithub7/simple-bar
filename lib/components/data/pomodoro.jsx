@@ -33,6 +33,16 @@ const { React } = Uebersicht;
 
 const STORAGE_KEY = "sb_pomodoro";
 
+// Keyboard command bus: a hotkey daemon (AeroSpace) writes a one-line JSON
+// command here, and the widget polls it so the timer can be driven without the
+// mouse. The file is written by the `sb-pomodoro` script, bound to
+// cmd-alt-t / cmd-alt-s / cmd-alt-r in AeroSpace.
+const COMMAND_FILE = "~/.simplebar-pomodoro-command";
+const COMMAND_LAST_ID_KEY = "sb_pomodoro_last_cmd_id";
+const COMMAND_POLL_MS = 800;
+const READ_COMMAND_COMMAND = `cat ${COMMAND_FILE} 2>/dev/null`;
+const CLEAR_COMMAND_COMMAND = `rm -f ${COMMAND_FILE}`;
+
 const DEFAULT_REFRESH_FREQUENCY = 1000;
 const DEFAULT_FOCUS_MINUTES = 25;
 const DEFAULT_REST_MINUTES = 5;
@@ -598,6 +608,65 @@ export const Widget = React.memo(() => {
     },
     [durations],
   );
+
+  /**
+   * Keyboard command bus poller. A hotkey daemon (AeroSpace) writes a one-line
+   * JSON command to COMMAND_FILE; this effect reads it, applies the matching
+   * action, and removes the file. The command id guards against double-applying
+   * across displays, which share the same localStorage.
+   */
+  React.useEffect(() => {
+    if (!visible) return undefined;
+    let cancelled = false;
+    let inFlight = false;
+
+    const actions = {
+      toggle,
+      restart: restartPhase,
+      skip: skipPhase,
+      reset: resetSession,
+    };
+
+    const poll = async () => {
+      if (inFlight || cancelled) return;
+      inFlight = true;
+      try {
+        const raw = String(
+          (await Uebersicht.run(READ_COMMAND_COMMAND)) ?? "",
+        ).trim();
+        if (cancelled || !raw) return;
+
+        let command;
+        try {
+          command = JSON.parse(raw);
+        } catch {
+          return; // A partially written command: retry on the next poll.
+        }
+
+        const run = actions[command?.action];
+        if (!run || command.id === undefined) return;
+
+        const lastId = window.localStorage.getItem(COMMAND_LAST_ID_KEY);
+        if (String(command.id) === lastId) {
+          await Uebersicht.run(CLEAR_COMMAND_COMMAND);
+          return;
+        }
+        window.localStorage.setItem(COMMAND_LAST_ID_KEY, String(command.id));
+        run();
+        await Uebersicht.run(CLEAR_COMMAND_COMMAND);
+      } catch {
+        // Storage unavailable or the file vanished between read and clear.
+      } finally {
+        inFlight = false;
+      }
+    };
+
+    const interval = window.setInterval(poll, COMMAND_POLL_MS);
+    return () => {
+      cancelled = true;
+      window.clearInterval(interval);
+    };
+  }, [visible, toggle, restartPhase, skipPhase, resetSession]);
 
   /**
    * Opens the action strip inside the bar, next to the widget. It has to stay
